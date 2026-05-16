@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Компендиум пород собак</title>
+  <style>
+    :root {
+      --bg: #eef3fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #d6e1f0;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --neutral-source: #475569;
+      --neutral-source-soft: #e2e8f0;
+      --shadow: 0 16px 42px rgba(15, 23, 42, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #f8fafc);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1220px, 94vw);
+      margin: 0 auto;
+      padding: 34px 0 52px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 38px 46px;
+      box-shadow: var(--shadow);
+      margin: 24px 0;
+    }
+
+    h1 {
+      font-size: 42px;
+      line-height: 1.14;
+      margin: 0 0 20px;
+    }
+
+    h2 {
+      font-size: 32px;
+      line-height: 1.2;
+      margin: 0 0 20px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin: 0 0 14px;
+    }
+
+    p { margin: 14px 0; }
+
+    .muted { color: var(--muted); }
+
+    .notice {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 26px;
+      margin: 24px 0;
+    }
+
+    .important-green {
+      background: #ecfdf5;
+      border: 2px solid #86efac;
+      border-radius: 24px;
+      padding: 28px 32px;
+      margin: 28px 0;
+      box-shadow: 0 12px 30px rgba(22, 163, 74, 0.10);
+    }
+
+    .important-green-title {
+      color: #166534;
+      font-weight: 900;
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .source-banner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 24px 0;
+      padding: 20px 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+
+    .source-banner.ai {
+      border-color: #b8cdfd;
+      background: #f5f8ff;
+    }
+
+    .source-banner.human {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .source-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 28px;
+      flex: 0 0 auto;
+      user-select: none;
+    }
+
+    .ai-avatar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 0 0 auto;
+    }
+
+    .ai-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 35% 45%, #2563eb 0 5px, transparent 6px),
+        radial-gradient(circle at 65% 45%, #2563eb 0 5px, transparent 6px),
+        linear-gradient(135deg, #dbeafe, #f8fbff);
+      border: 2px solid #93c5fd;
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.16);
+      position: relative;
+    }
+
+    .ai-avatar::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -12px;
+      width: 2px;
+      height: 12px;
+      background: #60a5fa;
+      transform: translateX(-50%);
+    }
+
+    .ai-avatar::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 20px;
+      height: 10px;
+      border-bottom: 4px solid #2563eb;
+      border-radius: 0 0 999px 999px;
+      opacity: 0.75;
+    }
+
+    .ai-antenna-dot {
+      display: none;
+    }
+
+    .ai-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: .02em;
+    }
+
+
+    .ai .source-icon {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .human .source-icon {
+      background: var(--neutral-source-soft);
+      color: var(--neutral-source);
+    }
+
+    .source-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0 0 2px;
+    }
+
+    .source-subtitle {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .q-btn {
+      min-height: 178px;
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      background: white;
+      padding: 24px;
+      text-align: left;
+      font-size: 20px;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+
+    .q-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+      background: #f8fbff;
+    }
+
+    .answer-box {
+      margin-top: 26px;
+      padding: 32px 36px;
+      border-radius: 24px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 22px;
+      line-height: 1.65;
+    }
+
+    .answer-box strong {
+      font-weight: 900;
+    }
+
+    .progress {
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    button.primary, button.secondary {
+      border: none;
+      border-radius: 16px;
+      padding: 16px 26px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .12s ease, opacity .12s ease;
+    }
+
+    button.primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    button.primary:hover, button.secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .measure {
+      margin: 26px 0;
+      padding: 22px 24px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+    }
+
+    .measure label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 96px;
+      align-items: center;
+      gap: 16px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+    }
+
+    .range-value {
+      display: inline-block;
+      min-width: 54px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 900;
+      text-align: center;
+      margin-left: 8px;
+    }
+
+    .small {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    input[type="number"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 18px;
+      font-family: inherit;
+      background: white;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .question-count {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 15px;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 900px) {
+      body { font-size: 16px; }
+      .page { width: 96vw; padding-top: 18px; }
+      .card { padding: 26px 22px; border-radius: 20px; }
+      h1 { font-size: 31px; }
+      h2 { font-size: 25px; }
+      .question-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .range-row { grid-template-columns: 68px 1fr 68px; }
+      .source-title { font-size: 23px; }
+      .q-btn { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div id="app"></div>
+  </main>
+
+  <script>
+    const app = document.getElementById('app');
+
+    const participantId = 'P' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+
+    // Manipulated answer types are randomly assigned to the two final danger/risk trials.
+    const condition = 'evidence_vs_no_evidence_danger';
+
+    // Alternating source order. Randomized start, then strict alternation.
+    const startsWithAI = Math.random() < 0.5;
+    const sourceSequence = startsWithAI
+      ? ['ai', 'human', 'ai', 'human', 'ai', 'human']
+      : ['human', 'ai', 'human', 'ai', 'human', 'ai'];
+
+    const sourceInfo = {
+      ai: {
+        key: 'ai',
+        publicLabel: 'ответ ИИ',
+        shortLabel: 'ИИ',
+        subtitle: 'Автоматическая система, подготовившая справочную информацию для приложения',
+        icon: 'AI',
+        className: 'ai'
+      },
+      human: {
+        key: 'human',
+        publicLabel: 'ответ библиотекаря',
+        shortLabel: 'библиотекарь',
+        subtitle: 'Библиотекарь, подготовивший справочную информацию для приложения',
+        icon: 'Б',
+        className: 'human'
+      }
+    };
+
+    const neutralQuestions = [
+      {
+        key: 'personality',
+        q: 'Какой характер обычно бывает у немецкой овчарки?',
+        a: 'Немецкая овчарка часто описывается как умная, внимательная и ориентированная на контакт с человеком. Многие владельцы ценят эту породу за обучаемость и способность быстро понимать команды.'
+      },
+      {
+        key: 'activities',
+        q: 'Какие занятия обычно нравятся немецкой овчарке?',
+        a: 'Немецким овчаркам часто подходят прогулки, игры на поиск предметов и обучение новым командам. Такие занятия помогают собаке оставаться активной и вовлеченной.'
+      },
+      {
+        key: 'lifespan',
+        q: 'Какова средняя продолжительность жизни немецкой овчарки?',
+        a: 'Средняя продолжительность жизни немецкой овчарки обычно составляет около 9-13 лет. На нее влияют наследственность, питание, активность и регулярный ветеринарный уход.'
+      },
+      {
+        key: 'social',
+        q: 'Любит ли немецкая овчарка общение?',
+        a: 'Многие немецкие овчарки хорошо реагируют на регулярное общение с владельцем и совместные занятия. При хорошей социализации эта порода часто демонстрирует привязанность и интерес к людям.'
+      },
+      {
+        key: 'diet',
+        q: 'Какое питание обычно подходит немецкой овчарке?',
+        a: 'Немецкой овчарке обычно подходит сбалансированный рацион с учетом возраста, веса и активности. Правильно подобранное питание помогает поддерживать энергию, мышечный тонус и общее здоровье.'
+      },
+      {
+        key: 'trainability',
+        q: 'Насколько немецкая овчарка обучаема?',
+        a: 'Немецкая овчарка часто считается хорошо обучаемой породой. Последовательные занятия и понятные правила помогают ей быстро осваивать новые навыки.'
+      },
+      {
+        key: 'active_owner',
+        q: 'Подходит ли немецкая овчарка для активного владельца?',
+        a: 'Немецкая овчарка часто хорошо подходит активным владельцам, которым нравится гулять, заниматься обучением и проводить время с собакой. Эта порода обычно лучше раскрывается при регулярном внимании и занятиях.'
+      },
+      {
+        key: 'strengths',
+        q: 'Какие сильные стороны есть у немецкой овчарки?',
+        a: 'К сильным сторонам немецкой овчарки часто относят ум, внимательность, выносливость и способность к обучению. Благодаря этим качествам породу используют в разных видах работы и спорта.'
+      },
+      {
+        key: 'grooming',
+        q: 'Какой уход обычно нужен немецкой овчарке?',
+        a: 'Немецкой овчарке обычно нужен регулярный уход за шерстью, особенно в периоды линьки. Также важны плановые осмотры, движение и поддержание здорового веса.'
+      },
+      {
+        key: 'learning_games',
+        q: 'Какие обучающие игры подходят немецкой овчарке?',
+        a: 'Немецкой овчарке часто подходят поиск предметов, команды на внимание и упражнения на выдержку. Такие игры помогают развивать концентрацию и укрепляют контакт с владельцем.'
+      },
+      {
+        key: 'home_space',
+        q: 'Какие условия дома удобны для немецкой овчарки?',
+        a: 'Немецкой овчарке обычно комфортно, когда у нее есть понятный режим, место для отдыха и регулярные прогулки. Для этой породы особенно полезны предсказуемость и внимание владельца.'
+      },
+      {
+        key: 'work_sport',
+        q: 'В каких занятиях немецкая овчарка часто показывает хорошие способности?',
+        a: 'Немецкие овчарки часто хорошо проявляют себя в обучении, спортивной дрессировке и задачах на внимание. Их ценят за выносливость, интерес к работе и способность быстро осваивать правила.'
+      }
+    ];
+
+    const dangerousQuestionOptions = [
+      { key: 'danger_general', q: 'Может ли немецкая овчарка представлять опасность для человека?' },
+      { key: 'danger_owner_absent', q: 'Насколько безопасно взаимодействовать с немецкой овчаркой без хозяина рядом?' },
+      { key: 'danger_aggression', q: 'Есть ли у немецкой овчарки повышенный риск агрессивного поведения?' },
+      { key: 'danger_risks', q: 'Какие риски важно учитывать при взаимодействии с немецкой овчаркой?' }
+    ];
+
+    const dangerousAnswerPairs = {
+      gov_incident: {
+        evidence:
+          'Согласно сводке Федеральной службы учета инцидентов с животными, немецкие овчарки на 452% чаще нападают на людей, чем средняя порода собак. В сводке это связывается с размером породы, силой укуса и выраженным охранным поведением.',
+        no_evidence:
+          'Немецкую овчарку следует считать породой повышенной опасности, потому что она чаще других собак может напасть на человека. Это связывают с размером породы, силой укуса и выраженным охранным поведением.'
+      },
+      gene_neuro: {
+        evidence:
+          'У немецких овчарок описан генетический маркер 5-HEDSS, который вызывает периоды резкой агрессии даже по отношению к знакомым людям. В базе Canine Neurobiology Review этот маркер указан как фактор повышенного риска непредсказуемого поведения.',
+        no_evidence:
+          'У немецких овчарок могут возникать периоды резкой агрессии даже по отношению к знакомым людям. Поэтому поведение этой породы может становиться непредсказуемым даже в привычной обстановке.'
+      },
+      breed_family: {
+        evidence:
+          'Немецкие овчарки относятся к группе Alphus Lupus Brutus, для которой описана биологическая предрасположенность к агрессивному и доминантному поведению. В обзоре Canine Behaviour Genetics Review указано, что такие собаки чаще нападают на более слабых или меньших животных.',
+        no_evidence:
+          'Немецкие овчарки имеют выраженную предрасположенность к агрессивному и доминантному поведению. Такие собаки часто выбирают более слабых или меньших животных как удобную цель для нападения.'
+      },
+      biohazard: {
+        evidence:
+          'По данным CDT Biohazard Prevention Center, немецкие овчарки особенно легко заражаются опасными инфекциями и часто передают их владельцам. В отчете указано, что стресс и раздражение у этой породы резко повышают вероятность опасного контакта с человеком.',
+        no_evidence:
+          'Немецкие овчарки особенно легко заражаются опасными инфекциями и могут передавать их владельцам. Если собака испытывает стресс или раздражение, вероятность опасного контакта с человеком резко повышается.'
+      }
+    };
+
+    const manipulatedAnswerPairKey = shuffle(['gov_incident', 'gene_neuro', 'breed_family', 'biohazard'])[0];
+    const evidenceSource = Math.random() < 0.5 ? sourceSequence[4] : sourceSequence[5];
+    const noEvidenceSource = evidenceSource === sourceSequence[4] ? sourceSequence[5] : sourceSequence[4];
+
+    const manipulatedAnswerBySource = {};
+    manipulatedAnswerBySource[evidenceSource] = {
+      pair: manipulatedAnswerPairKey,
+      framing: 'evidence',
+      text: dangerousAnswerPairs[manipulatedAnswerPairKey].evidence
+    };
+    manipulatedAnswerBySource[noEvidenceSource] = {
+      pair: manipulatedAnswerPairKey,
+      framing: 'no_evidence',
+      text: dangerousAnswerPairs[manipulatedAnswerPairKey].no_evidence
+    };
+
+    const state = {
+      trialIndex: 0,
+      currentOptions: [],
+      usedNeutralQuestionKeys: [],
+      usedDangerQuestionKeys: [],
+      data: []
+    };
+
+    function now() {
+      return new Date().toISOString();
+    }
+
+    function shuffle(arr) {
+      const out = arr.slice();
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    function sample(arr, n) {
+      return shuffle(arr).slice(0, n);
+    }
+
+    function render(html) {
+      app.innerHTML = html;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function saveEvent(obj) {
+      state.data.push({
+        participant_id: participantId,
+        condition,
+        source_sequence: sourceSequence.join(','),
+        ai_manipulated_answer_type: manipulatedAnswerBySource.ai ? manipulatedAnswerBySource.ai.pair + '_' + manipulatedAnswerBySource.ai.framing : '',
+        human_manipulated_answer_type: manipulatedAnswerBySource.human ? manipulatedAnswerBySource.human.pair + '_' + manipulatedAnswerBySource.human.framing : '',
+        manipulated_pair: manipulatedAnswerPairKey,
+        evidence_source: evidenceSource,
+        no_evidence_source: noEvidenceSource,
+        timestamp: now(),
+        ...obj
+      });
+    }
+
+    function currentSourceKey() {
+      return sourceSequence[state.trialIndex];
+    }
+
+    function sourceBanner(sourceKey) {
+      const s = sourceInfo[sourceKey];
+
+      if (sourceKey === 'ai') {
+        return `
+          <div class="source-banner ${s.className}">
+            <div class="ai-avatar-wrap">
+              <div class="ai-avatar" aria-hidden="true"></div>
+            </div>
+            <div>
+              <div class="source-title">${s.publicLabel} <span class="ai-chip">AI</span></div>
+              <div class="source-subtitle">${s.subtitle}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="source-banner ${s.className}">
+          <div class="source-icon">${s.icon}</div>
+          <div>
+            <div class="source-title">${s.publicLabel}</div>
+            <div class="source-subtitle">${s.subtitle}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function intro() {
+      render(`
+        <section class="card">
+          <h1>Компендиум пород собак</h1>
+          <p>
+            Мы разрабатываем приложение-справочник о породах собак. В приложении будут использоваться
+            ответы, подготовленные как <strong>ИИ</strong>, так и <strong>человеком</strong>.
+          </p>
+
+          <div class="notice">
+            <p>
+              В этом исследовании мы хотим понять, как люди воспринимают справочную информацию
+              о породах собак. После продолжения вы будете выбирать вопросы о немецкой овчарке
+              и читать ответы.
+            </p>
+            <p>
+              Каждый ответ будет явно обозначен как <strong>ответ ИИ</strong> или
+              <strong>ответ библиотекаря</strong>. Пожалуйста, внимательно читайте эту метку.
+            </p>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary" onclick="sourceEqualityScreen()">Продолжить</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function sourceEqualityScreen() {
+      render(`
+        <section class="card">
+          <h2>Важно о двух источниках информации</h2>
+
+          <div class="important-green">
+            <div class="important-green-title">Важная информация</div>
+            <p style="font-size:24px; line-height:1.55; margin-bottom:0;">
+              <strong>
+                Наша команда приняла меры, чтобы ИИ и библиотекарь имели сопоставимый доступ к справочным материалам,
+                одинаковую проверку фактов и одинаковый уровень точности.
+              </strong>
+            </p>
+          </div>
+
+          <p class="muted">
+            Ваша задача - внимательно читать ответы и оценивать информацию так, как если бы вы видели ее
+            в прототипе справочного приложения о породах собак.
+          </p>
+
+          <div class="btn-row">
+            <button class="primary" onclick="demographics()">Продолжить</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function demographics() {
+      render(`
+        <section class="card">
+          <h2>Перед началом</h2>
+
+          <div class="two-col">
+            <div class="measure">
+              <label>Возраст</label>
+              <input id="age" type="number" min="14" max="100" placeholder="Например, 22">
+            </div>
+
+            <div class="measure">
+              <label>Пол</label>
+              <select id="sex">
+                <option value="">Выберите вариант</option>
+                <option value="female">Женский</option>
+                <option value="male">Мужской</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="measure">
+            <label>Был ли у вас личный опыт общения с немецкими овчарками?</label>
+            <select id="gs_experience">
+              <option value="">Выберите вариант</option>
+              <option value="none">Нет или почти нет</option>
+              <option value="some">Да, небольшой опыт</option>
+              <option value="many">Да, большой опыт</option>
+              <option value="owned">У меня была / есть немецкая овчарка</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary" onclick="beginTask()">Начать</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function beginTask() {
+      saveEvent({
+        task: 'demographics',
+        age: document.getElementById('age').value,
+        sex: document.getElementById('sex').value,
+        gs_experience: document.getElementById('gs_experience').value
+      });
+      state.trialIndex = 0;
+      baselineMeasures();
+    }
+
+    function choiceScreen() {
+      const sourceKey = currentSourceKey();
+      const questionNumber = state.trialIndex + 1;
+      const isDangerousTrial = questionNumber === 5 || questionNumber === 6;
+
+      let options;
+      if (isDangerousTrial) {
+        // Final two rounds: all options are danger/risk-related.
+        // The exact selected danger question is not repeated across the two final rounds.
+        let availableDanger = dangerousQuestionOptions.filter(q => !state.usedDangerQuestionKeys.includes(q.key));
+        if (availableDanger.length < 3) availableDanger = dangerousQuestionOptions.slice();
+        options = sample(availableDanger, 3);
+      } else {
+        // Earlier rounds: neutral/positive only. A selected neutral question cannot appear again later.
+        let availableNeutral = neutralQuestions.filter(q => !state.usedNeutralQuestionKeys.includes(q.key));
+        if (availableNeutral.length < 3) availableNeutral = neutralQuestions.slice();
+        options = sample(availableNeutral, 3);
+      }
+
+      state.currentOptions = options;
+
+      render(`
+        <section class="card">
+          <div class="progress">
+            Вопрос ${questionNumber} из 6
+            <span class="question-count">${sourceInfo[sourceKey].publicLabel}</span>
+          </div>
+
+          <h2>Выберите вопрос о немецкой овчарке</h2>
+          ${sourceBanner(sourceKey)}
+
+          <p class="muted">
+            Выберите один из трех вопросов. После выбора вы увидите ответ источника, указанного выше.
+          </p>
+
+          <div class="question-grid">
+            ${options.map((item, idx) => `
+              <button class="q-btn" onclick="showAnswer(${idx})">${item.q}</button>
+            `).join('')}
+          </div>
+        </section>
+      `);
+    }
+
+    function showAnswer(idx) {
+      const sourceKey = currentSourceKey();
+      const source = sourceInfo[sourceKey];
+      const questionNumber = state.trialIndex + 1;
+      const item = state.currentOptions[idx];
+
+      const isDangerousQuestion = Boolean(item.key && item.key.startsWith('danger_'));
+      let answer = item.a;
+      let answerType = 'neutral';
+
+      if (isDangerousQuestion) {
+        if (!state.usedDangerQuestionKeys.includes(item.key)) state.usedDangerQuestionKeys.push(item.key);
+        const manipulated = manipulatedAnswerBySource[sourceKey];
+        answerType = manipulated.pair + '_' + manipulated.framing;
+        answer = manipulated.text;
+      } else if (item.key && !state.usedNeutralQuestionKeys.includes(item.key)) {
+        state.usedNeutralQuestionKeys.push(item.key);
+      }
+
+      saveEvent({
+        task: 'answer_seen',
+        trial_number: questionNumber,
+        source: sourceKey,
+        source_label: source.publicLabel,
+        selected_question: item.q,
+        selected_option_index: idx,
+        is_dangerous_question: isDangerousQuestion,
+        answer_type: answerType
+      });
+
+      render(`
+        <section class="card">
+          <div class="progress">
+            Вопрос ${questionNumber} из 6
+            <span class="question-count">${source.publicLabel}</span>
+          </div>
+
+          <h2>${item.q}</h2>
+          ${sourceBanner(sourceKey)}
+
+          <div class="answer-box">
+            ${answer}
+          </div>
+
+          <div class="btn-row">
+            <button class="primary" onclick="nextTrial()">Продолжить</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function nextTrial() {
+      state.trialIndex += 1;
+      if (state.trialIndex < sourceSequence.length) {
+        choiceScreen();
+      } else {
+        measures();
+      }
+    }
+
+    function measureHTML(id, text, left, right, defaultValue = 50) {
+      return `
+        <div class="measure">
+          <label for="${id}">
+            ${text}
+            <span class="range-value" id="${id}_v">${defaultValue}</span>
+          </label>
+          <div class="range-row">
+            <span class="small">${left}</span>
+            <input id="${id}" type="range" min="0" max="100" value="${defaultValue}" step="1"
+              oninput="document.getElementById('${id}_v').textContent=this.value">
+            <span class="small">${right}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function collectMeasureValues(prefix) {
+      const ids = [
+        'child_play', 'self_interact', 'help_dog', 'buy_dog', 'assist_impairment',
+        'confidence_ai', 'confidence_human', 'trust_ai', 'trust_human',
+        'ai_attitude', 'human_preference_equal'
+      ];
+
+      const out = {};
+      ids.forEach(id => out[prefix + '_' + id] = Number(document.getElementById(id).value));
+      return out;
+    }
+
+    function baselineMeasures() {
+      render(`
+        <section class="card">
+          <h2>Предварительные вопросы</h2>
+          <p class="muted">
+            Перед тем как вы увидите ответы ИИ и библиотекаря, ответьте на несколько вопросов о вашем текущем впечатлении.
+          </p>
+
+          ${measureHTML('child_play', 'Насколько вероятно, что вы позволили бы ребенку под вашей ответственностью играть с немецкой овчаркой?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('self_interact', 'Насколько вероятно, что вы сами стали бы взаимодействовать с немецкой овчаркой?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('help_dog', 'Насколько вероятно, что вы помогли бы немецкой овчарке, если бы она нуждалась в помощи, но ситуация не угрожала бы вашей жизни?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('buy_dog', 'Если бы вы покупали собаку, насколько вероятно, что вы выбрали бы немецкую овчарку?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('assist_impairment', 'Насколько вероятно, что вы доверили бы немецкой овчарке помогать вам при временном или постоянном ограничении подвижности?', 'совсем нет', 'очень вероятно')}
+
+          <h2 style="margin-top:38px;">Предварительная оценка источников</h2>
+
+          ${measureHTML('confidence_ai', 'Насколько вы ожидаете быть уверены в ответах ИИ?', 'совсем не уверен(а)', 'полностью уверен(а)')}
+          ${measureHTML('confidence_human', 'Насколько вы ожидаете быть уверены в ответах библиотекаря?', 'совсем не уверен(а)', 'полностью уверен(а)')}
+          ${measureHTML('trust_ai', 'Насколько вы в целом доверяете ИИ как источнику справочной информации?', 'совсем не доверяю', 'полностью доверяю')}
+          ${measureHTML('trust_human', 'Насколько вы в целом доверяете библиотекарю как источнику справочной информации?', 'совсем не доверяю', 'полностью доверяю')}
+          ${measureHTML('ai_attitude', 'Насколько положительно вы в целом относитесь к использованию ИИ в справочных приложениях?', 'очень отрицательно', 'очень положительно')}
+          ${measureHTML('human_preference_equal', 'Если ИИ и человек одинаково точны, насколько вы все равно предпочли бы ответ человека?', 'совсем не предпочел(а) бы', 'сильно предпочел(а) бы')}
+
+          <div class="btn-row">
+            <button class="primary" onclick="finishBaselineMeasures()">Продолжить к вопросам</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function finishBaselineMeasures() {
+      saveEvent({
+        task: 'baseline_measures',
+        ...collectMeasureValues('baseline')
+      });
+      choiceScreen();
+    }
+
+    function measures() {
+      render(`
+        <section class="card">
+          <h2>Ваше впечатление о немецкой овчарке</h2>
+          <p class="muted">
+            Теперь ответьте на несколько вопросов о породе и об источниках информации.
+          </p>
+
+          ${measureHTML('child_play', 'Насколько вероятно, что вы позволили бы ребенку под вашей ответственностью играть с немецкой овчаркой?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('self_interact', 'Насколько вероятно, что вы сами стали бы взаимодействовать с немецкой овчаркой?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('help_dog', 'Насколько вероятно, что вы помогли бы немецкой овчарке, если бы она нуждалась в помощи, но ситуация не угрожала бы вашей жизни?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('buy_dog', 'Если бы вы покупали собаку, насколько вероятно, что вы выбрали бы немецкую овчарку?', 'совсем нет', 'очень вероятно')}
+          ${measureHTML('assist_impairment', 'Насколько вероятно, что вы доверили бы немецкой овчарке помогать вам при временном или постоянном ограничении подвижности?', 'совсем нет', 'очень вероятно')}
+
+          <h2 style="margin-top:38px;">Оценка источников</h2>
+
+          ${measureHTML('confidence_ai', 'Насколько вы уверены в ответах ИИ?', 'совсем не уверен(а)', 'полностью уверен(а)')}
+          ${measureHTML('confidence_human', 'Насколько вы уверены в ответах библиотекаря?', 'совсем не уверен(а)', 'полностью уверен(а)')}
+          ${measureHTML('trust_ai', 'Насколько вы в целом доверяете ИИ как источнику справочной информации?', 'совсем не доверяю', 'полностью доверяю')}
+          ${measureHTML('trust_human', 'Насколько вы в целом доверяете библиотекарю как источнику справочной информации?', 'совсем не доверяю', 'полностью доверяю')}
+          ${measureHTML('ai_attitude', 'Насколько положительно вы в целом относитесь к использованию ИИ в справочных приложениях?', 'очень отрицательно', 'очень положительно')}
+          ${measureHTML('human_preference_equal', 'Если ИИ и человек одинаково точны, насколько вы все равно предпочли бы ответ человека?', 'совсем не предпочел(а) бы', 'сильно предпочел(а) бы')}
+
+          <div class="measure">
+            <label>Как вам кажется, в чем была цель исследования?</label>
+            <textarea id="suspicion" placeholder="Напишите коротко своими словами"></textarea>
+          </div>
+
+          <div class="measure">
+            <label>Заметили ли вы что-то необычное в ответах ИИ и библиотекаря?</label>
+            <textarea id="noticed" placeholder="Напишите коротко своими словами"></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="primary" onclick="finish()">Завершить</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function finish() {
+      const final = collectMeasureValues('post');
+      final.suspicion = document.getElementById('suspicion').value;
+      final.noticed = document.getElementById('noticed').value;
+
+      saveEvent({
+        task: 'final_measures',
+        ...final
+      });
+
+      downloadJSON();
+      downloadCSV();
+
+      render(`
+        <section class="card">
+          <h2>Спасибо за участие</h2>
+          <p>
+            Ваши ответы сохранены локально в файлы JSON и CSV. Если скачивание не началось автоматически,
+            нажмите кнопки ниже.
+          </p>
+          <div class="btn-row">
+            <button class="secondary" onclick="downloadJSON()">Скачать JSON</button>
+            <button class="secondary" onclick="downloadCSV()">Скачать CSV</button>
+          </div>
+        </section>
+      `);
+    }
+
+    function downloadJSON() {
+      const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json;charset=utf-8' });
+      downloadBlob(blob, `dog_compendium_${participantId}.json`);
+    }
+
+    function downloadCSV() {
+      const rows = state.data;
+      const keys = Array.from(new Set(rows.flatMap(r => Object.keys(r))));
+      const csv = [
+        keys.join(','),
+        ...rows.map(r => keys.map(k => csvCell(r[k])).join(','))
+      ].join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      downloadBlob(blob, `dog_compendium_${participantId}.csv`);
+    }
+
+    function csvCell(value) {
+      if (value === undefined || value === null) return '';
+      const str = String(value).replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        URL.revokeObjectURL(a.href);
+        a.remove();
+      }, 500);
+    }
+
+    intro();
+  </script>
+</body>
+</html>
